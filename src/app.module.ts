@@ -2,9 +2,11 @@ import { Module } from '@nestjs/common';
 import { TasksModule } from './tasks/tasks.module';
 import { TypeOrmModule } from '@nestjs/typeorm';
 import { AuthModule } from './auth/auth.module';
+import { HealthModule } from './health/health.module';
 
 @Module({
   imports: [
+    AuthModule,
     TasksModule,
     TypeOrmModule.forRoot({
       type: 'postgres',
@@ -17,7 +19,7 @@ import { AuthModule } from './auth/auth.module';
       autoLoadEntities: true,
       synchronize: true,
     }),
-    AuthModule,
+    HealthModule,
   ],
 })
 export class AppModule {}
